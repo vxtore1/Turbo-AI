@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: turboai-api
+    env: docker
+    plan: free
+    dockerfilePath: backend/Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        value: postgresql://turbo:turbo@db:5432/turbo
+      - key: QDRANT_URL
+        value: http://qdrant:6333
+      - key: REDIS_URL
+        value: redis://redis:6379/0
+      - key: OLLAMA_URL
+        value: http://ollama:11434
+      - key: OLLAMA_MODEL
+        value: llama3.1
+  - type: web
+    name: turboai-frontend
+    env: docker
+    plan: free
+    dockerfilePath: frontend/Dockerfile
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: https://turboai-api.onrender.com

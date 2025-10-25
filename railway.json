@@ -1,0 +1,19 @@
+{
+  "build": {
+    "frontend": "cd frontend && npm i && npm run build",
+    "backend": "cd backend && pip install -r requirements.txt"
+  },
+  "deploy": {
+    "frontend": "cd frontend && npm start",
+    "backend": "cd backend && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+  },
+  "services": [
+    "frontend",
+    "backend",
+    "qdrant",
+    "postgres",
+    "redis",
+    "minio",
+    "ollama"
+  ]
+}
